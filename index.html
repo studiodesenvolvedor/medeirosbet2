@@ -1,0 +1,3861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDEIROS BET</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & IDENTIDADE VISUAL MEDEIROS BET (ESMERALDA, OURO & GRAFITE)
+       ========================================================================== */
+    :root {
+      --bg-base: #090d0c;
+      --bg-surface: #111917;
+      --bg-surface-2: #172320;
+      --bg-surface-3: #1f302c;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.45);
+
+      --emerald-primary: #10b981;
+      --emerald-dark: #065f46;
+      --emerald-glow: rgba(16, 185, 129, 0.28);
+
+      --gold-primary: #eab308;
+      --gold-metallic: #d4af37;
+      --gold-light: #fde047;
+      --gold-glow: rgba(234, 179, 8, 0.25);
+
+      --text-main: #f3f6f5;
+      --text-muted: #9cb0aa;
+      --text-dim: #6c827b;
+
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --info: #38bdf8;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --header-h: 64px;
+      --nav-h: 68px;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Foco visível acessível para navegação por teclado */
+    :focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    /* Respeito à preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT PRINCIPAL, CABEÇALHO E NAVEGAÇÃO INFERIOR (360PX MOBILE-FIRST)
+       ========================================================================== */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--header-h);
+      padding-bottom: calc(var(--nav-h) + 20px);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho Fixo */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: rgba(11, 17, 15, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+    }
+
+    .top-header-inner {
+      width: 100%;
+      max-width: 960px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fde047 0%, #d4af37 55%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .header-wallet {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 4px 4px 10px;
+      border-radius: var(--radius-full);
+      min-width: 0;
+    }
+
+    .balance-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.1;
+      min-width: 0;
+    }
+
+    .balance-label {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .balance-value {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-add-credits {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 7px 10px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 2px 10px var(--emerald-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-add-credits:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-add-credits:active {
+      transform: scale(0.97);
+    }
+
+    /* Conteúdo das Vistas */
+    .view-container {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    /* Navegação Inferior Fixa */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: rgba(11, 17, 15, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      padding: 4px 2px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .nav-item.active svg {
+      stroke: var(--emerald-primary);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       3. CARROSSEL DE DESTAQUES
+       ========================================================================== */
+    .carousel-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-surface);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 16px 34px 16px;
+      min-height: 168px;
+    }
+
+    .slide-theme-1 {
+      background: radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.35), transparent 55%),
+                  linear-gradient(135deg, #0b2920 0%, #111917 65%, #1c1910 100%);
+    }
+
+    .slide-theme-2 {
+      background: radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.32), transparent 55%),
+                  linear-gradient(135deg, #241b09 0%, #141917 65%, #0d261f 100%);
+    }
+
+    .slide-theme-3 {
+      background: radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.28), transparent 55%),
+                  linear-gradient(135deg, #0b1f29 0%, #111917 65%, #1e1326 100%);
+    }
+
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(234, 179, 8, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .slide-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .slide-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-width: 240px;
+    }
+
+    .slide-cta {
+      margin-top: 2px;
+      background: linear-gradient(135deg, var(--gold-primary), #b45309);
+      color: #090d0c;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 12px var(--gold-glow);
+    }
+
+    .slide-art {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 8px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.28);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 22px;
+      background: var(--gold-light);
+    }
+
+    .carousel-arrows {
+      display: flex;
+      gap: 6px;
+    }
+
+    .carousel-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-full);
+      background: rgba(9, 13, 12, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       4. BUSCA, CATEGORIAS E CATÁLOGO DE JOGOS
+       ========================================================================== */
+    .catalog-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 10px 38px 10px 38px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--emerald-primary);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-3);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 3px 10px var(--emerald-glow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--gold-light), var(--emerald-primary));
+    }
+
+    .section-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-2);
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Grid Responsivo de Jogos (2 colunas em 360px, 3-4 em telas maiores) */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .games-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .games-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .game-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .game-card-art {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .game-card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: rgba(9, 13, 12, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .fav-btn.is-fav {
+      color: var(--gold-light);
+      border-color: var(--gold-metallic);
+      background: rgba(24, 20, 8, 0.88);
+    }
+
+    .fav-btn:active {
+      transform: scale(0.9);
+    }
+
+    .game-cat-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 13, 12, 0.82);
+      color: var(--emerald-primary);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .game-card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .game-card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .game-card-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .btn-play-card {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--gold-primary), #ca8a04);
+      color: #090d0c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-align: center;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-play-card:hover {
+      filter: brightness(1.08);
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-state-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .empty-state-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 300px;
+    }
+
+    /* ==========================================================================
+       5. CARDS GERAIS, CARTEIRA, EXTRATO, SUPORTE E PERFIL
+       ========================================================================== */
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .wallet-hero {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.22), transparent 60%),
+                  linear-gradient(135deg, #10241e, #111917);
+      border: 1px solid var(--border-strong);
+    }
+
+    .wallet-balance-big {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-notice {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+
+    .pix-key-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pix-key-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .pix-key-value {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-copy-pix {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .btn-copy-pix:hover {
+      background: rgba(234, 179, 8, 0.26);
+    }
+
+    .pix-qrcode-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .pix-qrcode-frame {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--gold-metallic);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pix-qrcode-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .pix-qrcode-meta strong {
+      color: var(--gold-light);
+    }
+
+    .pix-payload-preview {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      word-break: break-all;
+      text-align: left;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .form-input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .quick-amt-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .quick-amt-btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-surface-3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-dark));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: 0 4px 14px var(--emerald-glow);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), #b45309);
+      color: #090d0c;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .inline-feedback {
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .inline-feedback.error {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .inline-feedback.success {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    /* Extrato Financeiro */
+    .statement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .statement-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stmt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stmt-desc {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .stmt-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stmt-type-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .type-recarga { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .type-aposta { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .type-retorno { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+
+    .stmt-amount {
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amt-pos { color: #4ade80; }
+    .amt-neg { color: #f87171; }
+
+    /* FAQ Suporte */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .faq-answer {
+      padding: 0 14px 14px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      color: var(--gold-light);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Perfil */
+    .profile-header-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--emerald-primary), var(--gold-metallic));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #090d0c;
+      flex-shrink: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. ARENA DE JOGO (TELA DEDICADA PARA OS 8 JOGOS)
+       ========================================================================== */
+    .game-arena-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-back-arena {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-rules-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: var(--gold-light);
+      padding: 8px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .rules-drawer {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rules-drawer.open {
+      display: flex;
+    }
+
+    .rules-drawer h4 {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+    }
+
+    /* Palco Visual dos Slots */
+    .slot-machine-stage {
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 65%),
+                  var(--bg-surface-2);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .slot-reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .slot-reel {
+      background: var(--bg-base);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      aspect-ratio: 1 / 1.05;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .slot-reel.spinning {
+      animation: reelPulse 0.16s infinite alternate;
+      border-color: var(--emerald-primary);
+    }
+
+    .slot-reel.win-highlight {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 16px var(--gold-glow), inset 0 0 10px var(--gold-glow);
+    }
+
+    @keyframes reelPulse {
+      from { transform: scale(0.96); opacity: 0.75; }
+      to { transform: scale(1.02); opacity: 1; }
+    }
+
+    .slot-symbol-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-symbol-name {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Tabela de Retornos dos Slots */
+    .paytable-box {
+      width: 100%;
+      background: rgba(9, 13, 12, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .paytable-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .paytable-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .paytable-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+    }
+
+    .paytable-mult {
+      font-weight: 800;
+      color: var(--emerald-primary);
+    }
+
+    /* Palco Roleta Verde */
+    .roulette-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .roulette-wheel-display {
+      width: 124px;
+      height: 124px;
+      border-radius: var(--radius-full);
+      border: 5px solid var(--gold-metallic);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #141c1a;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+      transition: transform 0.35s ease, background-color 0.25s ease;
+    }
+
+    .roulette-wheel-display.spinning {
+      animation: spinWheel 0.35s linear infinite;
+    }
+
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .roulette-wheel-display.color-red { background: #991b1b; border-color: #fca5a5; }
+    .roulette-wheel-display.color-black { background: #111827; border-color: #9ca3af; }
+    .roulette-wheel-display.color-green { background: #065f46; border-color: #fde047; }
+
+    .roulette-number {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .roulette-color-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .roulette-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .pick-btn {
+      padding: 12px 6px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.78rem;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pick-btn.opt-red { background: #7f1d1d; color: #fecaca; }
+    .pick-btn.opt-black { background: #1f2937; color: #f3f4f6; }
+    .pick-btn.opt-green { background: #064e3b; color: #a7f3d0; }
+
+    .pick-btn.selected {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 12px var(--gold-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Palco Dados de Ouro e Carta Alta */
+    .versus-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .versus-box {
+      background: var(--bg-base);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .versus-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .versus-vs {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    .playing-card-ui {
+      width: 74px;
+      height: 104px;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 8px;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .playing-card-ui.suit-red {
+      color: #dc2626;
+    }
+
+    .playing-card-ui.card-back {
+      background: linear-gradient(135deg, #065f46, #0f172a);
+      border-color: var(--gold-metallic);
+      color: var(--gold-light);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Banner de Resultado da Rodada */
+    .round-result-banner {
+      width: 100%;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .round-result-banner.res-win {
+      background: var(--success-bg);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .round-result-banner.res-draw {
+      background: rgba(234, 179, 8, 0.14);
+      border-color: rgba(234, 179, 8, 0.45);
+      color: #fde047;
+    }
+
+    .round-result-banner.res-loss {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* ==========================================================================
+       7. MODAIS ACESSÍVEIS (CONFIRMAÇÃO DE RECARGA / RESET)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .modal-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       CABEÇALHO FIXO (LOGOTIPO MEDEIROS BET, SALDO E ADICIONAR CRÉDITOS)
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <button type="button" class="brand-btn" id="btnBrandHome" aria-label="Medeiros Bet - Ir para a página inicial">
+        <!-- Logotipo SVG exclusivo Medeiros Bet -->
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mbShield" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+            <linearGradient id="mbGold" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#92400e" />
+            </linearGradient>
+          </defs>
+          <path d="M24 3L42 10V23C42 34.5 34.2 42.6 24 45C13.8 42.6 6 34.5 6 23V10L24 3Z" fill="url(#mbShield)" stroke="url(#mbGold)" stroke-width="2.5" />
+          <path d="M14 31V17L20 25L24 19L28 25L34 17V31" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="12" r="2.2" fill="#fde047" />
+        </svg>
+        <div class="brand-title-wrap">
+          <span class="brand-name">MEDEIROS BET</span>
+          <span class="brand-tag">Créditos &amp; Jogos</span>
+        </div>
+      </button>
+
+      <div class="header-wallet">
+        <div class="balance-box" aria-live="polite">
+          <span class="balance-label">Saldo</span>
+          <span class="balance-value" id="headerBalance">0,00 CR</span>
+        </div>
+        <button type="button" class="btn-add-credits" id="btnHeaderAddCredits">
+          + Adicionar créditos
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="view-container">
+      <!-- ====================================================================
+           1. TELA INÍCIO (DESTAQUES, CATEGORIAS, BUSCA E CATÁLOGO)
+           ==================================================================== -->
+      <section id="view-inicio" class="view-section active" aria-label="Página Inicial">
+        <!-- Carrossel de Destaques -->
+        <div class="carousel-wrapper" role="region" aria-roledescription="carrossel" aria-label="Destaques Medeiros Bet">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1 -->
+            <article class="carousel-slide slide-theme-1" aria-label="Destaque 1 de 3">
+              <div class="slide-content">
+                <span class="slide-badge">Destaque Esmeralda</span>
+                <h2 class="slide-title">Tigre da Jade</h2>
+                <p class="slide-desc">Alinhe símbolos sagrados nos 3 rolos e conquiste multiplicadores de até 25x.</p>
+                <button type="button" class="slide-cta" data-banner-action="game" data-game-id="tigre-jade">
+                  Jogar Tigre da Jade
+                </button>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="92" height="92">
+                  <circle cx="50" cy="50" r="44" fill="#064e3b" stroke="#fde047" stroke-width="3" />
+                  <path d="M28 42C28 28 72 28 72 42C72 62 62 74 50 74C38 74 28 62 28 42Z" fill="#eab308" />
+                  <path d="M25 32L35 24L39 35Z M75 32L65 24L61 35Z" fill="#fde047" />
+                  <circle cx="40" cy="46" r="4" fill="#090d0c" />
+                  <circle cx="60" cy="46" r="4" fill="#090d0c" />
+                  <path d="M45 56L50 61L55 56" stroke="#090d0c" stroke-width="3" fill="none" stroke-linecap="round" />
+                  <path d="M50 32V40M34 38L40 41M66 38L60 41" stroke="#090d0c" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="carousel-slide slide-theme-2" aria-label="Destaque 2 de 3">
+              <div class="slide-content">
+                <span class="slide-badge">Mesa Clássica</span>
+                <h2 class="slide-title">Roleta Verde VIP</h2>
+                <p class="slide-desc">Escolha Vermelho, Preto ou Zero com retorno de 14x no verde.</p>
+                <button type="button" class="slide-cta" data-banner-action="game" data-game-id="roleta-verde">
+                  Abrir Roleta Verde
+                </button>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="92" height="92">
+                  <circle cx="50" cy="50" r="44" fill="#1f2937" stroke="#d4af37" stroke-width="4" />
+                  <circle cx="50" cy="50" r="32" fill="#991b1b" stroke="#fde047" stroke-width="2" stroke-dasharray="12 8" />
+                  <circle cx="50" cy="50" r="18" fill="#065f46" stroke="#fde047" stroke-width="2" />
+                  <circle cx="50" cy="50" r="5" fill="#fde047" />
+                </svg>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="carousel-slide slide-theme-3" aria-label="Destaque 3 de 3">
+              <div class="slide-content">
+                <span class="slide-badge">Recarga Rápida</span>
+                <h2 class="slide-title">Carteira &amp; QR Code Pix</h2>
+                <p class="slide-desc">Adicione créditos na carteira, escaneie o QR Code Pix e acompanhe o extrato.</p>
+                <button type="button" class="slide-cta" data-banner-action="view" data-view="carteira">
+                  Ir para Carteira
+                </button>
+              </div>
+              <div class="slide-art" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="92" height="92">
+                  <rect x="16" y="26" width="68" height="48" rx="10" fill="#0f766e" stroke="#fde047" stroke-width="3" />
+                  <rect x="56" y="42" width="28" height="16" rx="4" fill="#eab308" />
+                  <circle cx="64" cy="50" r="3" fill="#090d0c" />
+                  <text x="26" y="56" fill="#fde047" font-size="18" font-weight="bold">CR$</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Selecionar slide">
+              <button type="button" class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-arrows">
+              <button type="button" class="carousel-arrow" id="carouselPrev" aria-label="Banner anterior">&#8249;</button>
+              <button type="button" class="carousel-arrow" id="carouselNext" aria-label="Próximo banner">&#8250;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Busca e Categorias -->
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <label for="homeSearchInput" class="sr-only">Buscar jogo pelo nome</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="search" id="homeSearchInput" class="search-input" placeholder="Buscar jogo pelo nome..." autocomplete="off" />
+            <button type="button" class="search-clear" id="homeSearchClear" aria-label="Limpar busca">✕</button>
+          </div>
+
+          <div class="category-pills" role="tablist" aria-label="Categorias de jogos">
+            <button type="button" class="cat-pill active" data-category="Populares" role="tab" aria-selected="true">Populares</button>
+            <button type="button" class="cat-pill" data-category="Slots" role="tab" aria-selected="false">Slots</button>
+            <button type="button" class="cat-pill" data-category="Mesa" role="tab" aria-selected="false">Mesa</button>
+            <button type="button" class="cat-pill" data-category="Recentes" role="tab" aria-selected="false">Recentes</button>
+            <button type="button" class="cat-pill" data-category="Favoritos" role="tab" aria-selected="false">Favoritos</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2 class="section-title" id="homeCatalogTitle">Jogos Populares</h2>
+          <span class="section-count" id="homeCatalogCount">8 jogos</span>
+        </div>
+
+        <div class="games-grid" id="homeGamesGrid"></div>
+      </section>
+
+      <!-- ====================================================================
+           2. TELA JOGOS (CATÁLOGO COMPLETO DEDICADO)
+           ==================================================================== -->
+      <section id="view-jogos" class="view-section" aria-label="Catálogo Completo de Jogos">
+        <div class="section-heading">
+          <h1 class="section-title">Todos os Jogos</h1>
+          <span class="section-count" id="allGamesCount">8 jogos</span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <label for="allSearchInput" class="sr-only">Filtrar todos os jogos</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="search" id="allSearchInput" class="search-input" placeholder="Filtrar catálogo por nome..." autocomplete="off" />
+            <button type="button" class="search-clear" id="allSearchClear" aria-label="Limpar filtro">✕</button>
+          </div>
+
+          <div class="category-pills" id="allCategoryPills" role="tablist" aria-label="Filtrar categoria">
+            <button type="button" class="cat-pill active" data-all-category="Todos" role="tab" aria-selected="true">Todos (8)</button>
+            <button type="button" class="cat-pill" data-all-category="Slots" role="tab" aria-selected="false">Slots (5)</button>
+            <button type="button" class="cat-pill" data-all-category="Mesa" role="tab" aria-selected="false">Mesa (3)</button>
+            <button type="button" class="cat-pill" data-all-category="Favoritos" role="tab" aria-selected="false">Favoritos</button>
+          </div>
+        </div>
+
+        <div class="games-grid" id="allGamesGrid"></div>
+      </section>
+
+      <!-- ====================================================================
+           3. TELA CARTEIRA (SALDO, PIX + QR CODE, RECARGA E EXTRATO)
+           ==================================================================== -->
+      <section id="view-carteira" class="view-section" aria-label="Carteira Virtual e Extrato">
+        <!-- Atalho dinâmico para voltar ao jogo anterior -->
+        <div id="returnToGameBanner" class="panel-card" style="display: none; border-color: var(--emerald-primary); background: rgba(16, 185, 129, 0.12);">
+          <p style="font-size: 0.82rem; color: var(--text-main);">
+            Você veio de <strong id="returnGameName" style="color: var(--gold-light);">Jogo</strong>. Seu valor de aposta e palpite foram preservados.
+          </p>
+          <button type="button" class="btn-gold" id="btnReturnToGame">
+            ← Voltar ao jogo
+          </button>
+        </div>
+
+        <div class="panel-card wallet-hero">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700;">
+              Saldo Disponível
+            </span>
+            <span class="slide-badge">Créditos Virtuais</span>
+          </div>
+          <div class="wallet-balance-big" id="walletBalanceDisplay">0,00 CR</div>
+          <div class="demo-notice">
+            <strong>Recarga de Créditos:</strong> Confira a chave Pix e o QR Code abaixo, informe o valor desejado e confirme para creditar no saldo.
+          </div>
+
+          <div class="pix-key-box">
+            <div>
+              <span class="pix-key-label">Chave Pix para Recarga</span>
+              <span class="pix-key-value" id="pixKeyDisplay">081.027.643-76</span>
+            </div>
+            <button type="button" class="btn-copy-pix" id="btnCopyPixKey">
+              Copiar chave Pix
+            </button>
+          </div>
+
+          <div class="pix-qrcode-box" aria-label="QR Code vinculado à chave Pix 081.027.643-76">
+            <span class="pix-key-label">QR Code Pix • Chave 081.027.643-76</span>
+            <div class="pix-qrcode-frame">
+              <canvas id="pixQrCanvas" width="184" height="184" aria-label="QR Code Pix"></canvas>
+            </div>
+            <p class="pix-qrcode-meta" id="pixQrCaption">
+              Leia no aplicativo do seu banco para abrir o Pix vinculado à chave <strong>081.027.643-76</strong>.
+            </p>
+            <div class="pix-payload-preview" id="pixPayloadPreview" aria-label="Código Pix EMV gerado"></div>
+            <button type="button" class="btn-copy-pix" id="btnCopyPixPayload" style="width: 100%;">
+              Copiar código Pix Copia e Cola
+            </button>
+          </div>
+
+          <form id="rechargeForm" style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="form-group">
+              <label for="rechargeAmountInput" class="form-label">Valor da Recarga (CR)</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="rechargeAmountInput"
+                class="form-input"
+                placeholder="Ex: 50,00"
+              />
+            </div>
+            <div class="quick-amounts" aria-label="Valores rápidos de recarga">
+              <button type="button" class="quick-amt-btn" data-quick-amt="10,00">10,00</button>
+              <button type="button" class="quick-amt-btn" data-quick-amt="25,00">25,00</button>
+              <button type="button" class="quick-amt-btn" data-quick-amt="50,00">50,00</button>
+              <button type="button" class="quick-amt-btn" data-quick-amt="100,00">100,00</button>
+            </div>
+            <div id="rechargeFeedback" class="inline-feedback" role="status"></div>
+            <button type="submit" class="btn-primary">Adicionar Créditos</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-heading">
+            <h2 class="section-title">Extrato</h2>
+            <span class="section-count" id="statementCount">0 lançamentos</span>
+          </div>
+          <div class="statement-list" id="statementList"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="section-title">Editar Nome de Exibição</h2>
+          <form id="profileNameForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="form-group">
+              <label for="displayNameInput" class="form-label">Nome exibido no perfil</label>
+              <input
+                type="text"
+                id="displayNameInput"
+                class="form-input"
+                maxlength="32"
+                placeholder="Digite seu nome ou equipe"
+                required
+              />
+            </div>
+            <div id="profileFeedback" class="inline-feedback" role="status"></div>
+            <button type="submit" class="btn-primary">Salvar Nome Localmente</button>
+          </form>
+        </div>
+
+        <div class="panel-card" style="border-color: rgba(239, 68, 68, 0.3);">
+          <h2 class="section-title">Controle da Conta Local</h2>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">
+            Reinicie todos os dados locais (saldo volta para 0,00 CR, extrato é limpo, favoritos e histórico são apagados).
+          </p>
+          <button type="button" class="btn-danger" id="btnOpenResetModal">
+            Reiniciar dados
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. TELA SUPORTE (PERGUNTAS FREQUENTES)
+           ==================================================================== -->
+      <section id="view-suporte" class="view-section" aria-label="Suporte e Perguntas Frequentes">
+        <div class="section-heading">
+          <h1 class="section-title">Suporte &amp; FAQ</h1>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Como funciona o saldo inicial e a recarga de créditos?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              Todo novo perfil começa com <strong>0,00 CR</strong>. Na aba Carteira, você pode informar um valor com até duas casas decimais (de 1,00 CR a 10.000,00 CR) e confirmar para adicionar ao saldo e registrar no extrato.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Como funcionam os retornos nos caça-níqueis (Slots)?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              Em <em>Tigre da Jade</em>, <em>Touro de Bronze</em>, <em>Coelho Lunar</em>, <em>Tesouro do Mar</em> e <em>Frutas Neon</em>, alinhar 3 símbolos iguais paga o multiplicador exibido na tabela de retornos do jogo, e 2 símbolos iguais devolvem <strong>1,5x</strong> o valor apostado.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Quais são as regras da Roleta Verde, Dados de Ouro e Carta Alta?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              Na <strong>Roleta Verde</strong> (0 a 36), Vermelho e Preto pagam <strong>2x</strong> e o Zero paga <strong>14x</strong>. Em <strong>Dados de Ouro</strong> e <strong>Carta Alta</strong>, vencer paga <strong>2x</strong> e empatar devolve <strong>1x</strong> a aposta.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Os dados ficam salvos se eu recarregar ou fechar a página?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              Sim. Saldo, extrato, favoritos, jogos recentes e nome de exibição são armazenados localmente no navegador e podem ser reiniciados a qualquer momento na Carteira.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. TELA PERFIL (RESUMO DA CONTA E ESTATÍSTICAS)
+           ==================================================================== -->
+      <section id="view-perfil" class="view-section" aria-label="Perfil do Jogador">
+        <div class="panel-card">
+          <div class="profile-header-box">
+            <div class="profile-avatar" id="profileAvatarInitials" aria-hidden="true">JM</div>
+            <div>
+              <h1 style="font-size: 1.15rem; font-weight: 800;" id="profileDisplayNameTitle">Jogador Medeiros</h1>
+              <p style="font-size: 0.78rem; color: var(--text-muted);">Perfil local salvo no navegador</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="statRoundsCount">0</div>
+              <div class="stat-lbl">Rodadas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statFavCount">0</div>
+              <div class="stat-lbl">Favoritos</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statTxCount">0</div>
+              <div class="stat-lbl">Lançamentos</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-secondary" id="btnOpenWalletFromProfile">
+            Abrir Carteira e Extrato
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. ARENA DEDICADA DE JOGO (RENDERIZA QUALQUER UM DOS 8 JOGOS)
+           ==================================================================== -->
+      <section id="view-arena" class="view-section" aria-label="Arena de Jogo">
+        <div class="game-arena-header">
+          <button type="button" class="btn-back-arena" id="btnExitArena">
+            ← Voltar ao catálogo
+          </button>
+          <button type="button" class="btn-rules-toggle" id="btnToggleRules" aria-expanded="false" aria-controls="arenaRulesDrawer">
+            ? Regras do jogo
+          </button>
+        </div>
+
+        <div class="rules-drawer" id="arenaRulesDrawer">
+          <h4 id="arenaRulesTitle">Regras</h4>
+          <p id="arenaRulesText"></p>
+        </div>
+
+        <div class="panel-card" style="gap: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div>
+              <span class="slide-badge" id="arenaGameCategory">Categoria</span>
+              <h1 style="font-size: 1.25rem; font-weight: 900; margin-top: 4px;" id="arenaGameTitle">Nome do Jogo</h1>
+            </div>
+            <button type="button" class="fav-btn" id="arenaFavBtn" style="position: static; width: 38px; height: 38px;" aria-label="Favoritar este jogo">
+              ★
+            </button>
+          </div>
+
+          <!-- Palco Dinâmico do Jogo (Slot / Roleta / Dados / Carta Alta) -->
+          <div id="arenaDynamicStage"></div>
+
+          <!-- Banner de Resultado -->
+          <div class="round-result-banner" id="arenaResultBanner" aria-live="polite">
+            Defina o valor da aposta abaixo e inicie a rodada.
+          </div>
+
+          <!-- Alerta de Saldo Insuficiente com Atalho para Carteira -->
+          <div id="insufficientBalanceAlert" class="inline-feedback error" style="flex-direction: column; gap: 8px;">
+            <span id="insufficientBalanceMsg">Saldo insuficiente para esta aposta.</span>
+            <button type="button" class="btn-gold" id="btnGoRechargeFromGame" style="padding: 9px 12px; font-size: 0.82rem;">
+              Adicionar créditos na Carteira
+            </button>
+          </div>
+
+          <!-- Controles de Aposta -->
+          <div class="form-group">
+            <label for="betAmountInput" class="form-label">Valor da Aposta (CR)</label>
+            <input
+              type="text"
+              inputmode="decimal"
+              id="betAmountInput"
+              class="form-input"
+              value="1,00"
+            />
+          </div>
+
+          <div class="quick-amounts" aria-label="Atalhos de valor de aposta">
+            <button type="button" class="quick-amt-btn" data-bet-preset="1,00">1,00 CR</button>
+            <button type="button" class="quick-amt-btn" data-bet-preset="2,00">2,00 CR</button>
+            <button type="button" class="quick-amt-btn" data-bet-preset="5,00">5,00 CR</button>
+            <button type="button" class="quick-amt-btn" data-bet-preset="10,00">10,00 CR</button>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnPlayRound" style="font-size: 1rem; padding: 14px;">
+            Apostar e Jogar
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       NAVEGAÇÃO INFERIOR FIXA
+       ======================================================================== -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-nav="inicio" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="jogos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+          <path d="M8 10v4M6 12h4M15 11h.01M18 13h.01"></path>
+        </svg>
+        <span>Jogos</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="carteira">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <path d="M16 12h6v4h-6a2 2 0 0 1-2-2 2 2 0 0 1 2-2z"></path>
+        </svg>
+        <span>Carteira</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="suporte">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path>
+          <circle cx="12" cy="17" r="0.8" fill="currentColor"></circle>
+        </svg>
+        <span>Suporte</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
+        </svg>
+        <span>Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       MODAL DE CONFIRMAÇÃO DE RECARGA
+       ======================================================================== -->
+  <div class="modal-backdrop" id="confirmRechargeModal" role="dialog" aria-modal="true" aria-labelledby="confirmRechargeTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="confirmRechargeTitle">Confirmar Recarga</h3>
+      <p class="modal-body" id="confirmRechargeBody">
+        Deseja adicionar créditos ao seu saldo?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCancelRecharge">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnApproveRecharge">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL DE CONFIRMAÇÃO DE REINÍCIO
+       ======================================================================== -->
+  <div class="modal-backdrop" id="confirmResetModal" role="dialog" aria-modal="true" aria-labelledby="confirmResetTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="confirmResetTitle">Reiniciar Dados?</h3>
+      <p class="modal-body">
+        Esta ação apagará todo o histórico local, zerará o saldo para <strong>0,00 CR</strong> e restaurará o perfil inicial. Deseja continuar?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCancelReset">Cancelar</button>
+        <button type="button" class="btn-danger" id="btnApproveReset">Sim, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LÓGICA DA APLICAÇÃO MEDEIROS BET (100% OFFLINE E EM CENTÉSIMOS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. CONSTANTES, CHAVE DE PERSISTÊNCIA E DEFINIÇÃO DOS 8 JOGOS
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "medeiros_bet_academic_v1";
+      const PIX_KEY_FORMATTED = "081.027.643-76";
+      const PIX_KEY_RAW = "08102764376";
+
+      // Helper para gerar ícones SVG temáticos para os símbolos dos slots
+      function makeSymbolSVG(bg, ring, innerSvg) {
+        return `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="${bg}" stroke="${ring}" stroke-width="3"/>
+          ${innerSvg}
+        </svg>`;
+      }
+
+      const GAMES = [
+        {
+          id: "tigre-jade",
+          name: "Tigre da Jade",
+          category: "Slots",
+          popular: true,
+          subtitle: "Slot 3 Rolos • Multiplicador até 25x",
+          rules: "Escolha sua aposta e gire os 3 rolos. 3 símbolos iguais pagam o multiplicador da tabela (25x, 12x, 8x ou 5x). Quaisquer 2 símbolos iguais devolvem 1,5x a aposta. 3 símbolos diferentes não geram retorno.",
+          cardBg: "linear-gradient(135deg, #064e3b, #0f172a)",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <defs><linearGradient id="gTigre" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#090d0c"/></linearGradient></defs>
+            <rect width="200" height="130" fill="url(#gTigre)"/>
+            <circle cx="100" cy="62" r="44" fill="#047857" stroke="#fde047" stroke-width="3"/>
+            <path d="M74 52C74 36 126 36 126 52C126 74 114 88 100 88C86 88 74 74 74 52Z" fill="#eab308"/>
+            <path d="M72 40L84 30L88 43Z M128 40L116 30L112 43Z" fill="#fde047"/>
+            <circle cx="89" cy="57" r="4.5" fill="#090d0c"/><circle cx="111" cy="57" r="4.5" fill="#090d0c"/>
+            <path d="M94 69L100 75L106 69" stroke="#090d0c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M100 40V49M82 47L89 51M118 47L111 51" stroke="#090d0c" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+          symbols: [
+            { id: "tigre", name: "Tigre Ouro", mult3: 25, svg: makeSymbolSVG("#78350f", "#fde047", '<circle cx="32" cy="34" r="15" fill="#eab308"/><circle cx="27" cy="31" r="2.5" fill="#000"/><circle cx="37" cy="31" r="2.5" fill="#000"/><path d="M28 40L32 43L36 40" stroke="#000" stroke-width="2.5" fill="none"/>') },
+            { id: "jade", name: "Amuleto Jade", mult3: 12, svg: makeSymbolSVG("#064e3b", "#34d399", '<circle cx="32" cy="32" r="14" fill="none" stroke="#6ee7b7" stroke-width="6"/>') },
+            { id: "lingote", name: "Lingote", mult3: 8, svg: makeSymbolSVG("#451a03", "#fbbf24", '<polygon points="16,40 22,26 42,26 48,40" fill="#f59e0b" stroke="#fde047" stroke-width="2"/>') },
+            { id: "lanterna", name: "Lanterna", mult3: 5, svg: makeSymbolSVG("#7f1d1d", "#fca5a5", '<rect x="22" y="20" width="20" height="24" rx="8" fill="#ef4444" stroke="#fde047" stroke-width="2"/>') }
+          ]
+        },
+        {
+          id: "touro-bronze",
+          name: "Touro de Bronze",
+          category: "Slots",
+          popular: true,
+          subtitle: "Slot 3 Rolos • Multiplicador até 20x",
+          rules: "Gire os 3 rolos da arena. 3 símbolos iguais pagam 20x, 10x, 7x ou 4x conforme a tabela. 2 símbolos iguais pagam 1,5x a aposta. 3 diferentes não pagam.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#271409"/>
+            <circle cx="100" cy="62" r="44" fill="#7c2d12" stroke="#f59e0b" stroke-width="3"/>
+            <path d="M64 36C58 22 72 18 80 34M136 36C142 22 128 18 120 34" stroke="#fde047" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="78" y="38" width="44" height="44" rx="14" fill="#b45309" stroke="#fde047" stroke-width="2"/>
+            <circle cx="90" cy="54" r="4" fill="#fef08a"/><circle cx="110" cy="54" r="4" fill="#fef08a"/>
+            <circle cx="100" cy="72" r="8" fill="none" stroke="#fde047" stroke-width="3"/>
+          </svg>`,
+          symbols: [
+            { id: "touro", name: "Touro Rei", mult3: 20, svg: makeSymbolSVG("#7c2d12", "#fde047", '<rect x="21" y="22" width="22" height="22" rx="7" fill="#d97706"/><path d="M18 22L23 14M46 22L41 14" stroke="#fde047" stroke-width="3"/>') },
+            { id: "escudo", name: "Escudo", mult3: 10, svg: makeSymbolSVG("#3f2e21", "#d4af37", '<path d="M32 16L46 22V34C46 42 32 48 32 48C32 48 18 42 18 34V22L32 16Z" fill="#b45309"/>') },
+            { id: "sino", name: "Sino Ouro", mult3: 7, svg: makeSymbolSVG("#422006", "#facc15", '<path d="M22 40H42L39 24C39 20 25 20 25 24L22 40Z" fill="#eab308"/>') },
+            { id: "tocha", name: "Chama", mult3: 4, svg: makeSymbolSVG("#7f1d1d", "#fb923c", '<path d="M32 16C40 26 44 36 32 46C20 36 24 26 32 16Z" fill="#f97316"/>') }
+          ]
+        },
+        {
+          id: "coelho-lunar",
+          name: "Coelho Lunar",
+          category: "Slots",
+          popular: true,
+          subtitle: "Slot 3 Rolos • Multiplicador até 22x",
+          rules: "Gire os 3 rolos sob a lua cheia. 3 símbolos iguais pagam 22x, 12x, 8x ou 5x. 2 símbolos iguais pagam 1,5x a aposta.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#17153b"/>
+            <circle cx="100" cy="60" r="44" fill="#2e236c" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="84" y="20" width="10" height="28" rx="5" fill="#f8fafc"/>
+            <rect x="106" y="20" width="10" height="28" rx="5" fill="#f8fafc"/>
+            <circle cx="100" cy="64" r="22" fill="#f8fafc"/>
+            <circle cx="92" cy="60" r="3.5" fill="#1e1b4b"/><circle cx="108" cy="60" r="3.5" fill="#1e1b4b"/>
+            <circle cx="100" cy="68" r="3" fill="#f43f5e"/>
+          </svg>`,
+          symbols: [
+            { id: "coelho", name: "Coelho", mult3: 22, svg: makeSymbolSVG("#312e81", "#fde047", '<circle cx="32" cy="36" r="12" fill="#fff"/><rect x="25" y="16" width="5" height="15" rx="2.5" fill="#fff"/><rect x="34" y="16" width="5" height="15" rx="2.5" fill="#fff"/>') },
+            { id: "lua", name: "Lua Cheia", mult3: 12, svg: makeSymbolSVG("#1e1b4b", "#facc15", '<circle cx="32" cy="32" r="14" fill="#fde047"/>') },
+            { id: "estrela", name: "Estrela", mult3: 8, svg: makeSymbolSVG("#1e3a8a", "#93c5fd", '<polygon points="32,16 36,27 48,27 38,34 42,46 32,39 22,46 26,34 16,27 28,27" fill="#60a5fa"/>') },
+            { id: "flor", name: "Lótus", mult3: 5, svg: makeSymbolSVG("#4c1d95", "#f472b6", '<circle cx="32" cy="32" r="12" fill="#ec4899"/>') }
+          ]
+        },
+        {
+          id: "tesouro-mar",
+          name: "Tesouro do Mar",
+          category: "Slots",
+          popular: false,
+          subtitle: "Slot 3 Rolos • Multiplicador até 20x",
+          rules: "Explore o fundo do oceano nos 3 rolos. 3 símbolos iguais pagam 20x, 11x, 7x ou 4x. 2 símbolos iguais pagam 1,5x a aposta.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#082f49"/>
+            <circle cx="100" cy="62" r="44" fill="#0369a1" stroke="#38bdf8" stroke-width="3"/>
+            <rect x="70" y="48" width="60" height="34" rx="6" fill="#92400e" stroke="#fde047" stroke-width="3"/>
+            <path d="M70 54H130" stroke="#fde047" stroke-width="3"/>
+            <circle cx="100" cy="54" r="6" fill="#fde047"/>
+          </svg>`,
+          symbols: [
+            { id: "bau", name: "Baú Ouro", mult3: 20, svg: makeSymbolSVG("#0c4a6e", "#fde047", '<rect x="18" y="24" width="28" height="18" rx="4" fill="#b45309" stroke="#fde047" stroke-width="2"/>') },
+            { id: "perola", name: "Pérola", mult3: 11, svg: makeSymbolSVG("#164e63", "#a5f3fc", '<circle cx="32" cy="32" r="13" fill="#f0f9ff" stroke="#38bdf8" stroke-width="3"/>') },
+            { id: "tridente", name: "Tridente", mult3: 7, svg: makeSymbolSVG("#1e3a8a", "#fbbf24", '<path d="M32 16V48M22 20V30H42V20" stroke="#fde047" stroke-width="3.5" fill="none"/>') },
+            { id: "ancora", name: "Âncora", mult3: 4, svg: makeSymbolSVG("#0f172a", "#94a3b8", '<path d="M32 18V44M22 36C22 44 42 44 42 36" stroke="#cbd5e1" stroke-width="3.5" fill="none"/>') }
+          ]
+        },
+        {
+          id: "frutas-neon",
+          name: "Frutas Neon",
+          category: "Slots",
+          popular: false,
+          subtitle: "Slot 3 Rolos • Multiplicador até 18x",
+          rules: "Clássico arcade luminoso de 3 rolos. 3 frutas/setes iguais pagam 18x, 10x, 6x ou 4x. 2 símbolos iguais pagam 1,5x a aposta.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#180926"/>
+            <circle cx="100" cy="62" r="44" fill="#2e1065" stroke="#e879f9" stroke-width="3"/>
+            <path d="M100 32C88 44 82 54 82 64" stroke="#4ade80" stroke-width="4" fill="none"/>
+            <path d="M100 32C112 44 118 54 118 64" stroke="#4ade80" stroke-width="4" fill="none"/>
+            <circle cx="82" cy="72" r="13" fill="#f43f5e" stroke="#fda4af" stroke-width="2"/>
+            <circle cx="118" cy="72" r="13" fill="#f43f5e" stroke="#fda4af" stroke-width="2"/>
+          </svg>`,
+          symbols: [
+            { id: "sete", name: "7 Neon", mult3: 18, svg: makeSymbolSVG("#3b0764", "#f0abfc", '<text x="32" y="42" text-anchor="middle" fill="#fde047" font-size="28" font-weight="900">7</text>') },
+            { id: "cereja", name: "Cereja", mult3: 10, svg: makeSymbolSVG("#4c0519", "#fda4af", '<circle cx="25" cy="38" r="7" fill="#fb7185"/><circle cx="39" cy="38" r="7" fill="#fb7185"/><path d="M25 32L32 20L39 32" stroke="#4ade80" stroke-width="2.5" fill="none"/>') },
+            { id: "limao", name: "Limão", mult3: 6, svg: makeSymbolSVG("#14532d", "#bef264", '<ellipse cx="32" cy="32" rx="15" ry="10" fill="#a3e635"/>') },
+            { id: "uva", name: "Uva", mult3: 4, svg: makeSymbolSVG("#2e1065", "#c084fc", '<circle cx="28" cy="28" r="6" fill="#a855f7"/><circle cx="36" cy="28" r="6" fill="#a855f7"/><circle cx="32" cy="36" r="6" fill="#a855f7"/>') }
+          ]
+        },
+        {
+          id: "roleta-verde",
+          name: "Roleta Verde",
+          category: "Mesa",
+          popular: true,
+          subtitle: "Mesa • Vermelho 2x | Preto 2x | Zero 14x",
+          rules: "Selecione Vermelho, Preto ou Zero (Verde) e defina sua aposta. A roleta sorteia um número inteiro de 0 a 36 conforme o padrão europeu. Acertar Vermelho ou Preto paga 2x a aposta; acertar o Zero paga 14x.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#0b1f18"/>
+            <circle cx="100" cy="65" r="46" fill="#111827" stroke="#d4af37" stroke-width="4"/>
+            <circle cx="100" cy="65" r="33" fill="#991b1b" stroke="#fde047" stroke-width="2" stroke-dasharray="11 7"/>
+            <circle cx="100" cy="65" r="18" fill="#065f46" stroke="#fde047" stroke-width="2"/>
+            <text x="100" y="70" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">0</text>
+          </svg>`
+        },
+        {
+          id: "dados-ouro",
+          name: "Dados de Ouro",
+          category: "Mesa",
+          popular: true,
+          subtitle: "Mesa • Maior Dado Vence (2x)",
+          rules: "Um dado de 6 faces é lançado para você e outro para a mesa. Se o seu dado for maior que o da mesa, você vence e recebe 2x a aposta. Em caso de empate, o valor apostado (1x) é devolvido ao saldo. Se o dado da mesa for maior, a mesa vence.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#1c1608"/>
+            <rect x="52" y="34" width="44" height="44" rx="10" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
+            <circle cx="64" cy="46" r="3.5" fill="#090d0c"/><circle cx="74" cy="56" r="3.5" fill="#090d0c"/><circle cx="84" cy="66" r="3.5" fill="#090d0c"/>
+            <rect x="104" y="48" width="44" height="44" rx="10" fill="#065f46" stroke="#fde047" stroke-width="2.5"/>
+            <circle cx="116" cy="60" r="3.5" fill="#fde047"/><circle cx="136" cy="60" r="3.5" fill="#fde047"/>
+            <circle cx="116" cy="80" r="3.5" fill="#fde047"/><circle cx="136" cy="80" r="3.5" fill="#fde047"/>
+          </svg>`
+        },
+        {
+          id: "carta-alta",
+          name: "Carta Alta",
+          category: "Mesa",
+          popular: false,
+          subtitle: "Mesa • Ás Maior / 2 Menor (2x)",
+          rules: "Uma carta é distribuída para você e outra para a mesa (valores de 2 a Ás, onde 2 é a menor e Ás [14] é a maior). Se sua carta tiver valor maior, você recebe 2x a aposta. Se os valores forem iguais (empate), o valor apostado (1x) é devolvido. Se sua carta for menor, a mesa vence.",
+          cardArt: `<svg viewBox="0 0 200 130" aria-hidden="true">
+            <rect width="200" height="130" fill="#0d1b1e"/>
+            <rect x="64" y="24" width="44" height="64" rx="6" fill="#064e3b" stroke="#d4af37" stroke-width="2.5" transform="rotate(-10 86 56)"/>
+            <rect x="92" y="28" width="46" height="66" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" transform="rotate(8 115 61)"/>
+            <text x="108" y="54" fill="#dc2626" font-size="18" font-weight="900">A♥</text>
+          </svg>`
+        }
+      ];
+
+      // Números vermelhos padrão da Roleta Europeia (0 = Verde; restantes = Preto)
+      const ROULETTE_REDS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+
+      const CARD_RANKS = [
+        { val: 2, label: "2" }, { val: 3, label: "3" }, { val: 4, label: "4" },
+        { val: 5, label: "5" }, { val: 6, label: "6" }, { val: 7, label: "7" },
+        { val: 8, label: "8" }, { val: 9, label: "9" }, { val: 10, label: "10" },
+        { val: 11, label: "J" }, { val: 12, label: "Q" }, { val: 13, label: "K" },
+        { val: 14, label: "A" }
+      ];
+
+      const CARD_SUITS = [
+        { symbol: "♠", color: "black" },
+        { symbol: "♣", color: "black" },
+        { symbol: "♥", color: "red" },
+        { symbol: "♦", color: "red" }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. ESTADO GLOBAL E UTILITÁRIOS DE PRECISÃO EM CENTÉSIMOS
+         ---------------------------------------------------------------------- */
+      const defaultState = {
+        balanceCents: 0, // Inicia rigorosamente com 0,00 créditos
+        displayName: "Jogador Medeiros",
+        favorites: [],
+        recents: [],
+        statements: [],
+        roundsPlayed: 0
+      };
+
+      let appState = loadState();
+
+      // Contexto temporário de navegação e rodada
+      let currentView = "inicio";
+      let homeCategory = "Populares";
+      let homeSearch = "";
+      let allCategory = "Todos";
+      let allSearch = "";
+      let currentSlide = 0;
+
+      // Contexto da Arena de Jogo
+      let activeGameId = null;
+      let isRoundRunning = false; // Bloqueio contra cliques repetidos / débitos duplicados
+      let selectedRoulettePick = "vermelho"; // "vermelho" | "preto" | "zero"
+      let pendingRechargeCents = 0;
+
+      // Contexto preservado ao abrir Carteira de dentro de um jogo
+      let suspendedGameContext = null; // { gameId, betText, roulettePick }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            balanceCents: Number.isInteger(parsed.balanceCents) && parsed.balanceCents >= 0 ? parsed.balanceCents : 0,
+            displayName: typeof parsed.displayName === "string" && parsed.displayName.trim() ? parsed.displayName.trim() : "Jogador Medeiros",
+            favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+            recents: Array.isArray(parsed.recents) ? parsed.recents : [],
+            statements: Array.isArray(parsed.statements) ? parsed.statements : [],
+            roundsPlayed: Number.isInteger(parsed.roundsPlayed) ? parsed.roundsPlayed : 0
+          };
+        } catch (err) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.error("Erro ao salvar no localStorage:", err);
+        }
+      }
+
+      /**
+       * Formata um inteiro em centésimos de crédito para PT-BR (ex: 5000 -> "50,00 CR")
+       */
+      function formatCredits(cents, withUnit = true) {
+        const safeCents = Math.round(Number(cents) || 0);
+        const sign = safeCents < 0 ? "-" : "";
+        const abs = Math.abs(safeCents);
+        const integerPart = Math.floor(abs / 100);
+        const decimalPart = String(abs % 100).padStart(2, "0");
+        const formattedInt = integerPart.toLocaleString("pt-BR");
+        return `${sign}${formattedInt},${decimalPart}${withUnit ? " CR" : ""}`;
+      }
+
+      /**
+       * Converte texto digitado (com vírgula ou ponto e até 2 casas decimais) em centésimos inteiros.
+       * Retorna null se inválido.
+       */
+      function parseInputToCents(rawText) {
+        if (typeof rawText !== "string") return null;
+        const cleaned = rawText.trim().replace(/\s+/g, "");
+        if (!cleaned) return null;
+
+        let normalized = cleaned;
+        if (normalized.includes(",") && normalized.includes(".")) {
+          normalized = normalized.replace(/\./g, "").replace(",", ".");
+        } else if (normalized.includes(",")) {
+          normalized = normalized.replace(",", ".");
+        }
+
+        if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+          return null;
+        }
+
+        const parts = normalized.split(".");
+        const whole = parseInt(parts[0], 10);
+        const frac = parts[1] ? parseInt(parts[1].padEnd(2, "0"), 10) : 0;
+        const totalCents = whole * 100 + frac;
+
+        if (!Number.isSafeInteger(totalCents) || totalCents <= 0) {
+          return null;
+        }
+        return totalCents;
+      }
+
+      function nowFormattedPTBR() {
+        const d = new Date();
+        return d.toLocaleString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      /**
+       * Registra lançamento financeiro no extrato e persiste estado
+       */
+      function addStatement(type, description, amountCents) {
+        appState.statements.unshift({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          date: nowFormattedPTBR(),
+          type, // "Recarga" | "Aposta" | "Retorno"
+          description,
+          amountCents
+        });
+        saveState();
+      }
+
+      function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      }
+
+      /* ----------------------------------------------------------------------
+         GERADOR LOCAL DE QR CODE PIX (EMV + CRC16-CCITT + MATRIZ ÓTICA)
+         ---------------------------------------------------------------------- */
+      function buildPixPayload(pixKeyRaw, amountCents) {
+        const digitsOnly = String(pixKeyRaw || "").replace(/\D/g, "");
+        const keyToEncode = digitsOnly.length === 11 ? digitsOnly : String(pixKeyRaw || "").trim();
+
+        const sanitizeEmv = (str, maxLen) =>
+          String(str || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^A-Za-z0-9 .-]/g, "")
+            .trim()
+            .slice(0, maxLen);
+
+        const tlv = (id, val) => {
+          const v = String(val);
+          return `${id}${String(v.length).padStart(2, "0")}${v}`;
+        };
+
+        const gui = tlv("00", "br.gov.bcb.pix");
+        const keyField = tlv("01", keyToEncode);
+        const merchantAccountInfo = tlv("26", gui + keyField);
+
+        let amountTag = "";
+        if (Number.isInteger(amountCents) && amountCents > 0) {
+          amountTag = tlv("54", (amountCents / 100).toFixed(2));
+        }
+
+        const merchantName = sanitizeEmv("MEDEIROS BET", 25) || "MEDEIROS BET";
+        const merchantCity = sanitizeEmv("TIMON", 15) || "TIMON";
+        const txidField = tlv("05", "***");
+
+        const basePayload =
+          tlv("00", "01") +
+          merchantAccountInfo +
+          tlv("52", "0000") +
+          tlv("53", "986") +
+          amountTag +
+          tlv("58", "BR") +
+          tlv("59", merchantName) +
+          tlv("60", merchantCity) +
+          tlv("62", txidField) +
+          "6304";
+
+        let crc = 0xffff;
+        for (let i = 0; i < basePayload.length; i++) {
+          crc ^= basePayload.charCodeAt(i) << 8;
+          for (let bit = 0; bit < 8; bit++) {
+            if ((crc & 0x8000) !== 0) {
+              crc = ((crc << 1) ^ 0x1021) & 0xffff;
+            } else {
+              crc = (crc << 1) & 0xffff;
+            }
+          }
+        }
+        return basePayload + crc.toString(16).toUpperCase().padStart(4, "0");
+      }
+
+      // Constrói matriz QR Code (versões 1 a 12, modo byte, correção L) com máscara ótima
+      function createQrMatrix(text) {
+        const bytes = [];
+        for (let i = 0; i < text.length; i++) {
+          const code = text.charCodeAt(i);
+          if (code < 0x80) {
+            bytes.push(code);
+          } else if (code < 0x800) {
+            bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+          } else {
+            bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+          }
+        }
+
+        const capacities = [0, 19, 34, 55, 80, 108, 136, 156, 194, 232, 274, 324, 370];
+        const ecCodewordsPerBlock = [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24];
+        const numBlocks = [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4];
+
+        let version = 0;
+        for (let v = 1; v < capacities.length; v++) {
+          if (bytes.length + 3 <= capacities[v]) {
+            version = v;
+            break;
+          }
+        }
+        if (!version) version = 12;
+
+        const size = version * 4 + 17;
+        const dataCapacity = capacities[version];
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) {
+            bits.push((val >> i) & 1);
+          }
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (const b of bytes) {
+          pushBits(b, 8);
+        }
+        const maxBits = dataCapacity * 8;
+        const termLen = Math.min(4, Math.max(0, maxBits - bits.length));
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCodewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let cw = 0;
+          for (let j = 0; j < 8; j++) {
+            cw = (cw << 1) | (bits[i + j] || 0);
+          }
+          dataCodewords.push(cw);
+        }
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (dataCodewords.length < dataCapacity) {
+          dataCodewords.push(padBytes[padIdx % 2]);
+          padIdx++;
+        }
+
+        const expTable = new Array(512);
+        const logTable = new Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          expTable[i] = x;
+          logTable[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) {
+          expTable[i] = expTable[i - 255];
+        }
+
+        const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : expTable[(logTable[a] + logTable[b]) % 255]);
+
+        const getGeneratorPoly = (ecLen) => {
+          let poly = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            const factor = expTable[i];
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], factor);
+            }
+            poly = next;
+          }
+          return poly.slice(1);
+        };
+
+        const calcEc = (cwArray, ecLen) => {
+          const gen = getGeneratorPoly(ecLen);
+          const ecc = new Array(ecLen).fill(0);
+          for (const cw of cwArray) {
+            const factor = cw ^ ecc[0];
+            for (let i = 0; i < ecLen - 1; i++) {
+              ecc[i] = ecc[i + 1] ^ gfMul(gen[i], factor);
+            }
+            ecc[ecLen - 1] = gfMul(gen[ecLen - 1], factor);
+          }
+          return ecc;
+        };
+
+        const blocksCount = numBlocks[version];
+        const ecLen = ecCodewordsPerBlock[version];
+        const dataBlocks = [];
+        const ecBlocks = [];
+        const baseBlockLen = Math.floor(dataCodewords.length / blocksCount);
+        const extraBlocks = dataCodewords.length % blocksCount;
+        let offset = 0;
+
+        for (let b = 0; b < blocksCount; b++) {
+          const len = baseBlockLen + (b >= blocksCount - extraBlocks ? 1 : 0);
+          const chunk = dataCodewords.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(chunk);
+          ecBlocks.push(calcEc(chunk, ecLen));
+        }
+
+        const finalStream = [];
+        const maxDataLen = Math.max(...dataBlocks.map(d => d.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const blk of dataBlocks) {
+            if (i < blk.length) finalStream.push(blk[i]);
+          }
+        }
+        for (let i = 0; i < ecLen; i++) {
+          for (const blk of ecBlocks) {
+            finalStream.push(blk[i]);
+          }
+        }
+
+        const totalBits = [];
+        for (const cw of finalStream) {
+          for (let i = 7; i >= 0; i--) {
+            totalBits.push((cw >> i) & 1);
+          }
+        }
+
+        const createBaseGrid = () => {
+          const grid = Array.from({ length: size }, () => new Array(size).fill(null));
+          const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+
+          const placeFinder = (row, col) => {
+            for (let r = -1; r <= 7; r++) {
+              for (let c = -1; c <= 7; c++) {
+                const rr = row + r;
+                const cc = col + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                grid[rr][cc] = inBox && (isBorder || isCenter) ? 1 : 0;
+                reserved[rr][cc] = true;
+              }
+            }
+          };
+
+          placeFinder(0, 0);
+          placeFinder(0, size - 7);
+          placeFinder(size - 7, 0);
+
+          for (let i = 8; i < size - 8; i++) {
+            const val = i % 2 === 0 ? 1 : 0;
+            if (!reserved[6][i]) { grid[6][i] = val; reserved[6][i] = true; }
+            if (!reserved[i][6]) { grid[i][6] = val; reserved[i][6] = true; }
+          }
+
+          grid[size - 8][8] = 1;
+          reserved[size - 8][8] = true;
+
+          for (let i = 0; i < 9; i++) {
+            if (i < size) { reserved[8][i] = true; reserved[i][8] = true; }
+          }
+          for (let i = 0; i < 7; i++) {
+            reserved[size - 1 - i][8] = true;
+            reserved[8][size - 1 - i] = true;
+          }
+
+          return { grid, reserved };
+        };
+
+        const applyMaskPattern = (maskId, r, c) => {
+          switch (maskId) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+            default: return false;
+          }
+        };
+
+        const getFormatBits = (maskId) => {
+          const data = (0b01 << 3) | maskId;
+          let rem = data << 10;
+          const gen = 0b10100110111;
+          for (let i = 14; i >= 10; i--) {
+            if ((rem >> i) & 1) {
+              rem ^= gen << (i - 10);
+            }
+          }
+          return ((data << 10) | rem) ^ 0b101010000010010;
+        };
+
+        const writeFormatBits = (grid, maskId) => {
+          const fmt = getFormatBits(maskId);
+          const coords1 = [
+            [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+            [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+          ];
+          for (let i = 0; i < 15; i++) {
+            const bit = (fmt >> (14 - i)) & 1;
+            const [r, c] = coords1[i];
+            grid[r][c] = bit;
+          }
+          for (let i = 0; i < 7; i++) {
+            const bit = (fmt >> (14 - i)) & 1;
+            grid[size - 1 - i][8] = bit;
+          }
+          for (let i = 7; i < 15; i++) {
+            const bit = (fmt >> (14 - i)) & 1;
+            grid[8][size - 15 + i] = bit;
+          }
+        };
+
+        const placeTimingAndFinder = (grid, reserved) => {
+          const placeFinder = (row, col) => {
+            for (let r = -1; r <= 7; r++) {
+              for (let c = -1; c <= 7; c++) {
+                const rr = row + r;
+                const cc = col + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                grid[rr][cc] = inBox && (isBorder || isCenter) ? 1 : 0;
+                reserved[rr][cc] = true;
+              }
+            }
+          };
+
+          placeFinder(0, 0);
+          placeFinder(0, size - 7);
+          placeFinder(size - 7, 0);
+
+          for (let i = 8; i < size - 8; i++) {
+            const val = i % 2 === 0 ? 1 : 0;
+            grid[6][i] = val;
+            reserved[6][i] = true;
+            grid[i][6] = val;
+            reserved[i][6] = true;
+          }
+
+          grid[size - 8][8] = 1;
+          reserved[size - 8][8] = true;
+        };
+
+        const scoreGrid = (grid) => {
+          let penalty = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (grid[r][c] === grid[r][c - 1]) {
+                run++;
+              } else {
+                if (run >= 5) penalty += run - 2;
+                run = 1;
+              }
+            }
+            if (run >= 5) penalty += run - 2;
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (grid[r][c] === grid[r - 1][c]) {
+                run++;
+              } else {
+                if (run >= 5) penalty += run - 2;
+                run = 1;
+              }
+            }
+            if (run >= 5) penalty += run - 2;
+          }
+          return penalty;
+        };
+
+        let bestGrid = null;
+        let bestScore = Infinity;
+
+        for (let maskId = 0; maskId < 8; maskId++) {
+          const { grid, reserved } = createBaseGrid();
+          let bitIdx = 0;
+          let dirUp = true;
+
+          for (let col = size - 1; col >= 1; col -= 2) {
+            if (col === 6) col = 5;
+            for (let step = 0; step < size; step++) {
+              const r = dirUp ? size - 1 - step : step;
+              for (const c of [col, col - 1]) {
+                if (reserved[r][c]) continue;
+                let bit = totalBits[bitIdx] || 0;
+                bitIdx++;
+                if (applyMaskPattern(maskId, r, c)) {
+                  bit ^= 1;
+                }
+                grid[r][c] = bit;
+              }
+            }
+            dirUp = !dirUp;
+          }
+
+          placeTimingAndFinder(grid, reserved);
+          writeFormatBits(grid, maskId);
+          const sc = scoreGrid(grid);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestGrid = grid;
+          }
+        }
+
+        return bestGrid;
+      }
+
+      let currentPixPayload = "";
+
+      function renderPixQrCode() {
+        const canvas = document.getElementById("pixQrCanvas");
+        const caption = document.getElementById("pixQrCaption");
+        const preview = document.getElementById("pixPayloadPreview");
+        if (!canvas) return;
+
+        const rawAmt = document.getElementById("rechargeAmountInput")?.value || "";
+        const parsedCents = parseInputToCents(rawAmt);
+        const hasValidAmount = parsedCents !== null && parsedCents >= 100 && parsedCents <= 1000000;
+        const payload = buildPixPayload(PIX_KEY_RAW, hasValidAmount ? parsedCents : 0);
+        currentPixPayload = payload;
+
+        const matrix = createQrMatrix(payload);
+        const ctx = canvas.getContext("2d");
+        const count = matrix.length;
+        const quietZone = 4;
+        const totalCells = count + quietZone * 2;
+        const scale = Math.max(4, Math.floor(220 / totalCells));
+        const pxSize = totalCells * scale;
+
+        canvas.width = pxSize;
+        canvas.height = pxSize;
+        canvas.style.width = "196px";
+        canvas.style.height = "196px";
+
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pxSize, pxSize);
+
+        ctx.fillStyle = "#000000";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (matrix[r][c] === 1) {
+              ctx.fillRect((c + quietZone) * scale, (r + quietZone) * scale, scale, scale);
+            }
+          }
+        }
+
+        if (preview) {
+          preview.textContent = payload;
+        }
+
+        if (caption) {
+          caption.innerHTML = hasValidAmount
+            ? `QR Code Pix vinculado à chave <strong>${PIX_KEY_FORMATTED}</strong> • Valor <strong>${formatCredits(parsedCents)}</strong>.`
+            : `QR Code Pix vinculado à chave <strong>${PIX_KEY_FORMATTED}</strong> (valor aberto ou definido abaixo).`;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. NAVEGAÇÃO ENTRE TELAS E ATUALIZAÇÃO DE INTERFACE
+         ---------------------------------------------------------------------- */
+      function updateAllDisplays() {
+        const formatted = formatCredits(appState.balanceCents, true);
+        const headerBalEl = document.getElementById("headerBalance");
+        const walletBalEl = document.getElementById("walletBalanceDisplay");
+        if (headerBalEl) headerBalEl.textContent = formatted;
+        if (walletBalEl) walletBalEl.textContent = formatted;
+
+        const name = appState.displayName;
+        const profileNameEl = document.getElementById("profileDisplayNameTitle");
+        const displayNameInputEl = document.getElementById("displayNameInput");
+        if (profileNameEl) profileNameEl.textContent = name;
+        if (displayNameInputEl) displayNameInputEl.value = name;
+
+        const initials = name
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(p => p[0].toUpperCase())
+          .join("") || "MB";
+        const avatarEl = document.getElementById("profileAvatarInitials");
+        if (avatarEl) avatarEl.textContent = initials;
+
+        const roundsEl = document.getElementById("statRoundsCount");
+        const favEl = document.getElementById("statFavCount");
+        const txEl = document.getElementById("statTxCount");
+        if (roundsEl) roundsEl.textContent = String(appState.roundsPlayed);
+        if (favEl) favEl.textContent = String(appState.favorites.length);
+        if (txEl) txEl.textContent = String(appState.statements.length);
+
+        renderStatementList();
+        renderHomeCatalog();
+        renderAllCatalog();
+        renderPixQrCode();
+      }
+
+      function switchView(viewName, options = {}) {
+        if (viewName !== "carteira" && viewName !== "arena") {
+          suspendedGameContext = null;
+        }
+
+        currentView = viewName;
+
+        document.querySelectorAll(".view-section").forEach(sec => {
+          sec.classList.toggle("active", sec.id === `view-${viewName}`);
+        });
+
+        document.querySelectorAll(".nav-item").forEach(btn => {
+          const isTarget = btn.dataset.nav === viewName || (viewName === "arena" && btn.dataset.nav === "jogos");
+          btn.classList.toggle("active", isTarget);
+          if (isTarget) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        const returnBanner = document.getElementById("returnToGameBanner");
+        if (viewName === "carteira" && suspendedGameContext) {
+          const g = GAMES.find(item => item.id === suspendedGameContext.gameId);
+          if (g) {
+            document.getElementById("returnGameName").textContent = g.name;
+            returnBanner.style.display = "flex";
+          } else {
+            returnBanner.style.display = "none";
+          }
+        } else {
+          returnBanner.style.display = "none";
+        }
+
+        if (!options.preserveScroll) {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        }
+
+        if (viewName === "carteira") {
+          renderPixQrCode();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. CARROSSEL DE DESTAQUES
+         ---------------------------------------------------------------------- */
+      function goToSlide(index) {
+        const total = 3;
+        currentSlide = (index + total) % total;
+        const track = document.getElementById("carouselTrack");
+        if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+        document.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentSlide);
+        });
+      }
+
+      document.getElementById("carouselPrev")?.addEventListener("click", () => goToSlide(currentSlide - 1));
+      document.getElementById("carouselNext")?.addEventListener("click", () => goToSlide(currentSlide + 1));
+      document.querySelectorAll(".carousel-dot").forEach(dot => {
+        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide)));
+      });
+
+      document.querySelectorAll("[data-banner-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.bannerAction;
+          if (action === "game") {
+            openGameArena(btn.dataset.gameId);
+          } else if (action === "view") {
+            switchView(btn.dataset.view);
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. CATÁLOGO DE JOGOS, FAVORITOS, RECENTES E BUSCA
+         ---------------------------------------------------------------------- */
+      function toggleFavorite(gameId) {
+        const idx = appState.favorites.indexOf(gameId);
+        if (idx >= 0) {
+          appState.favorites.splice(idx, 1);
+        } else {
+          appState.favorites.push(gameId);
+        }
+        saveState();
+        updateAllDisplays();
+        if (activeGameId === gameId) {
+          updateArenaFavoriteButton();
+        }
+      }
+
+      function registerRecentGame(gameId) {
+        appState.recents = [gameId, ...appState.recents.filter(id => id !== gameId)].slice(0, 8);
+        saveState();
+      }
+
+      function createGameCardElement(game) {
+        const isFav = appState.favorites.includes(game.id);
+        const card = document.createElement("article");
+        card.className = "game-card";
+        card.innerHTML = `
+          <div class="game-card-art">
+            ${game.cardArt}
+            <span class="game-cat-badge">${game.category}</span>
+            <button type="button" class="fav-btn ${isFav ? "is-fav" : ""}" aria-label="${isFav ? "Remover dos favoritos" : "Adicionar aos favoritos"}: ${game.name}" aria-pressed="${isFav}">
+              ${isFav ? "★" : "☆"}
+            </button>
+          </div>
+          <div class="game-card-body">
+            <div>
+              <h3 class="game-card-title">${game.name}</h3>
+              <p class="game-card-sub">${game.subtitle}</p>
+            </div>
+            <button type="button" class="btn-play-card">Jogar</button>
+          </div>
+        `;
+
+        card.querySelector(".fav-btn")?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavorite(game.id);
+        });
+
+        card.querySelector(".btn-play-card")?.addEventListener("click", () => {
+          openGameArena(game.id);
+        });
+
+        return card;
+      }
+
+      function filterGames(category, searchTerm) {
+        let list = [...GAMES];
+
+        if (category === "Populares") {
+          list = list.filter(g => g.popular);
+        } else if (category === "Slots" || category === "Mesa") {
+          list = list.filter(g => g.category === category);
+        } else if (category === "Favoritos") {
+          list = list.filter(g => appState.favorites.includes(g.id));
+        } else if (category === "Recentes") {
+          list = appState.recents
+            .map(id => GAMES.find(g => g.id === id))
+            .filter(Boolean);
+        }
+
+        const q = searchTerm.trim().toLowerCase();
+        if (q) {
+          list = list.filter(g => g.name.toLowerCase().includes(q) || g.category.toLowerCase().includes(q));
+        }
+        return list;
+      }
+
+      function renderGamesIntoGrid(gridEl, gamesList, emptyMessage) {
+        if (!gridEl) return;
+        gridEl.innerHTML = "";
+        if (gamesList.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.style.gridColumn = "1 / -1";
+          empty.innerHTML = `
+            <div class="empty-state-title">Nenhum jogo encontrado</div>
+            <p class="empty-state-desc">${emptyMessage}</p>
+          `;
+          gridEl.appendChild(empty);
+          return;
+        }
+        gamesList.forEach(game => {
+          gridEl.appendChild(createGameCardElement(game));
+        });
+      }
+
+      function renderHomeCatalog() {
+        const list = filterGames(homeCategory, homeSearch);
+        const titleMap = {
+          Populares: "Jogos Populares",
+          Slots: "Caça-Níqueis (Slots)",
+          Mesa: "Jogos de Mesa",
+          Recentes: "Jogados Recentemente",
+          Favoritos: "Seus Favoritos"
+        };
+        const titleEl = document.getElementById("homeCatalogTitle");
+        const countEl = document.getElementById("homeCatalogCount");
+        if (titleEl) titleEl.textContent = titleMap[homeCategory] || homeCategory;
+        if (countEl) countEl.textContent = `${list.length} ${list.length === 1 ? "jogo" : "jogos"}`;
+
+        let emptyMsg = "Tente buscar por outro nome ou limpe o filtro atual.";
+        if (homeCategory === "Favoritos" && !homeSearch) {
+          emptyMsg = "Você ainda não favoritou nenhum jogo. Toque na estrela ★ nos cartões para salvar seus preferidos.";
+        } else if (homeCategory === "Recentes" && !homeSearch) {
+          emptyMsg = "Nenhum jogo aberto recentemente. Escolha um título no catálogo para começar.";
+        }
+
+        renderGamesIntoGrid(document.getElementById("homeGamesGrid"), list, emptyMsg);
+      }
+
+      function renderAllCatalog() {
+        const list = filterGames(allCategory, allSearch);
+        const countEl = document.getElementById("allGamesCount");
+        if (countEl) countEl.textContent = `${list.length} ${list.length === 1 ? "jogo" : "jogos"}`;
+        const emptyMsg = allCategory === "Favoritos" && !allSearch
+          ? "Nenhum jogo marcado como favorito ainda."
+          : "Nenhum jogo corresponde ao termo digitado.";
+        renderGamesIntoGrid(document.getElementById("allGamesGrid"), list, emptyMsg);
+      }
+
+      /* ----------------------------------------------------------------------
+         6. ARENA DE JOGO E EXECUÇÃO DOS 8 JOGOS
+         ---------------------------------------------------------------------- */
+      function updateArenaFavoriteButton() {
+        const btn = document.getElementById("arenaFavBtn");
+        if (!btn) return;
+        const isFav = appState.favorites.includes(activeGameId);
+        btn.classList.toggle("is-fav", isFav);
+        btn.textContent = isFav ? "★" : "☆";
+        btn.setAttribute("aria-pressed", String(isFav));
+      }
+
+      function openGameArena(gameId, restoredContext = null) {
+        const game = GAMES.find(g => g.id === gameId);
+        if (!game) return;
+
+        activeGameId = game.id;
+        isRoundRunning = false;
+        registerRecentGame(game.id);
+
+        document.getElementById("arenaGameCategory").textContent = game.category;
+        document.getElementById("arenaGameTitle").textContent = game.name;
+        document.getElementById("arenaRulesTitle").textContent = `Regras — ${game.name}`;
+        document.getElementById("arenaRulesText").textContent = game.rules;
+        document.getElementById("arenaRulesDrawer").classList.remove("open");
+        document.getElementById("btnToggleRules").setAttribute("aria-expanded", "false");
+
+        updateArenaFavoriteButton();
+
+        const betInput = document.getElementById("betAmountInput");
+        if (restoredContext) {
+          betInput.value = restoredContext.betText || "1,00";
+          if (restoredContext.roulettePick) {
+            selectedRoulettePick = restoredContext.roulettePick;
+          }
+        } else {
+          betInput.value = "1,00";
+          selectedRoulettePick = "vermelho";
+        }
+
+        hideInsufficientAlert();
+        setRoundBanner("neutral", "Defina o valor da aposta e toque em “Apostar e Jogar”.");
+        const playBtn = document.getElementById("btnPlayRound");
+        if (playBtn) {
+          playBtn.disabled = false;
+          playBtn.textContent = "Apostar e Jogar";
+        }
+
+        renderArenaStage(game);
+        updateAllDisplays();
+        switchView("arena");
+      }
+
+      function renderArenaStage(game) {
+        const stage = document.getElementById("arenaDynamicStage");
+        if (!stage) return;
+
+        if (game.category === "Slots") {
+          const initialSymbols = [game.symbols[0], game.symbols[1], game.symbols[2]];
+          const paytableRows = game.symbols
+            .map(s => `<div class="paytable-row"><span>3x ${s.name}</span><span class="paytable-mult">${s.mult3}x</span></div>`)
+            .join("") + `<div class="paytable-row"><span>2x Iguais</span><span class="paytable-mult">1,5x</span></div>`;
+
+          stage.innerHTML = `
+            <div class="slot-machine-stage">
+              <div class="slot-reels" aria-label="Rolos do caça-níquel">
+                ${initialSymbols.map((sym, i) => `
+                  <div class="slot-reel" id="slotReel-${i}">
+                    <div class="slot-symbol-icon">${sym.svg}</div>
+                    <span class="slot-symbol-name">${sym.name}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="paytable-box">
+                <div class="paytable-title">Tabela de Retornos</div>
+                <div class="paytable-grid">${paytableRows}</div>
+              </div>
+            </div>
+          `;
+        } else if (game.id === "roleta-verde") {
+          stage.innerHTML = `
+            <div class="slot-machine-stage">
+              <div class="roulette-stage">
+                <div class="roulette-wheel-display color-green" id="rouletteWheel" aria-live="polite">
+                  <span class="roulette-number" id="rouletteNumber">0</span>
+                  <span class="roulette-color-lbl" id="rouletteColorLbl">Verde</span>
+                </div>
+                <div style="width: 100%;">
+                  <span class="form-label" style="display: block; margin-bottom: 6px; text-align: center;">Selecione seu palpite:</span>
+                  <div class="roulette-options" role="radiogroup" aria-label="Escolha cor ou zero">
+                    <button type="button" class="pick-btn opt-red ${selectedRoulettePick === "vermelho" ? "selected" : ""}" data-pick="vermelho" role="radio" aria-checked="${selectedRoulettePick === "vermelho"}">
+                      <span>Vermelho</span>
+                      <small>Paga 2x</small>
+                    </button>
+                    <button type="button" class="pick-btn opt-black ${selectedRoulettePick === "preto" ? "selected" : ""}" data-pick="preto" role="radio" aria-checked="${selectedRoulettePick === "preto"}">
+                      <span>Preto</span>
+                      <small>Paga 2x</small>
+                    </button>
+                    <button type="button" class="pick-btn opt-green ${selectedRoulettePick === "zero" ? "selected" : ""}" data-pick="zero" role="radio" aria-checked="${selectedRoulettePick === "zero"}">
+                      <span>Zero (0)</span>
+                      <small>Paga 14x</small>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          stage.querySelectorAll("[data-pick]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (isRoundRunning) return;
+              selectedRoulettePick = btn.dataset.pick;
+              stage.querySelectorAll("[data-pick]").forEach(b => {
+                const active = b.dataset.pick === selectedRoulettePick;
+                b.classList.toggle("selected", active);
+                b.setAttribute("aria-checked", String(active));
+              });
+            });
+          });
+        } else if (game.id === "dados-ouro") {
+          stage.innerHTML = `
+            <div class="slot-machine-stage">
+              <div class="versus-stage">
+                <div class="versus-box">
+                  <span class="versus-label">Seu Dado</span>
+                  <div id="playerDieFace">${renderDieSVG(6, "#eab308", "#090d0c")}</div>
+                </div>
+                <span class="versus-vs">VS</span>
+                <div class="versus-box">
+                  <span class="versus-label">Dado da Mesa</span>
+                  <div id="houseDieFace">${renderDieSVG(6, "#065f46", "#fde047")}</div>
+                </div>
+              </div>
+              <p style="font-size: 0.74rem; color: var(--text-muted); text-align: center;">
+                Vitória paga <strong>2x</strong> • Empate devolve <strong>1x</strong>
+              </p>
+            </div>
+          `;
+        } else if (game.id === "carta-alta") {
+          stage.innerHTML = `
+            <div class="slot-machine-stage">
+              <div class="versus-stage">
+                <div class="versus-box">
+                  <span class="versus-label">Sua Carta</span>
+                  <div id="playerCardSlot">
+                    <div class="playing-card-ui card-back"><span>MB</span></div>
+                  </div>
+                </div>
+                <span class="versus-vs">VS</span>
+                <div class="versus-box">
+                  <span class="versus-label">Carta da Mesa</span>
+                  <div id="houseCardSlot">
+                    <div class="playing-card-ui card-back"><span>MB</span></div>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size: 0.74rem; color: var(--text-muted); text-align: center;">
+                Ás (maior) até 2 (menor) • Vitória <strong>2x</strong> • Empate <strong>1x</strong>
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      function renderDieSVG(value, bgColor, pipColor) {
+        const pipsMap = {
+          1: [[32, 32]],
+          2: [[20, 20], [44, 44]],
+          3: [[20, 20], [32, 32], [44, 44]],
+          4: [[20, 20], [44, 20], [20, 44], [44, 44]],
+          5: [[20, 20], [44, 20], [32, 32], [20, 44], [44, 44]],
+          6: [[20, 18], [44, 18], [20, 32], [44, 32], [20, 46], [44, 46]]
+        };
+        const coords = pipsMap[value] || pipsMap[1];
+        const circles = coords.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="5" fill="${pipColor}"/>`).join("");
+        return `<svg viewBox="0 0 64 64" width="66" height="66" aria-label="Dado face ${value}">
+          <rect x="4" y="4" width="56" height="56" rx="12" fill="${bgColor}" stroke="#fde047" stroke-width="2.5"/>
+          ${circles}
+        </svg>`;
+      }
+
+      function renderPlayingCardHTML(card) {
+        const isRed = card.suit.color === "red";
+        return `
+          <div class="playing-card-ui ${isRed ? "suit-red" : ""}" aria-label="Carta ${card.rank.label} de ${card.suit.symbol}">
+            <div style="font-size: 0.95rem; line-height: 1;">${card.rank.label}${card.suit.symbol}</div>
+            <div style="font-size: 1.5rem; text-align: center;">${card.suit.symbol}</div>
+            <div style="font-size: 0.95rem; line-height: 1; text-align: right;">${card.rank.label}${card.suit.symbol}</div>
+          </div>
+        `;
+      }
+
+      function setRoundBanner(type, message) {
+        const banner = document.getElementById("arenaResultBanner");
+        if (!banner) return;
+        banner.className = "round-result-banner";
+        if (type === "win") banner.classList.add("res-win");
+        if (type === "draw") banner.classList.add("res-draw");
+        if (type === "loss") banner.classList.add("res-loss");
+        banner.textContent = message;
+      }
+
+      function showInsufficientAlert(msg) {
+        const box = document.getElementById("insufficientBalanceAlert");
+        const msgEl = document.getElementById("insufficientBalanceMsg");
+        if (msgEl) msgEl.textContent = msg;
+        if (box) box.style.display = "flex";
+      }
+
+      function hideInsufficientAlert() {
+        const box = document.getElementById("insufficientBalanceAlert");
+        if (box) box.style.display = "none";
+      }
+
+      function playCurrentGameRound() {
+        if (isRoundRunning) return;
+
+        const game = GAMES.find(g => g.id === activeGameId);
+        if (!game) return;
+
+        hideInsufficientAlert();
+
+        const betText = document.getElementById("betAmountInput")?.value || "";
+        const betCents = parseInputToCents(betText);
+
+        if (betCents === null || betCents < 10) {
+          setRoundBanner("loss", "Digite um valor de aposta válido (mínimo 0,10 CR).");
+          return;
+        }
+
+        if (appState.balanceCents < betCents) {
+          setRoundBanner("loss", "Saldo insuficiente para realizar esta aposta.");
+          showInsufficientAlert(
+            `Saldo atual (${formatCredits(appState.balanceCents)}) é menor que a aposta (${formatCredits(betCents)}).`
+          );
+          return;
+        }
+
+        isRoundRunning = true;
+        const playBtn = document.getElementById("btnPlayRound");
+        if (playBtn) {
+          playBtn.disabled = true;
+          playBtn.textContent = "Rodada em andamento...";
+        }
+
+        appState.balanceCents -= betCents;
+        appState.roundsPlayed += 1;
+        addStatement("Aposta", `Aposta em ${game.name}`, -betCents);
+        updateAllDisplays();
+
+        const animDuration = prefersReducedMotion() ? 60 : 480;
+
+        if (game.category === "Slots") {
+          for (let i = 0; i < 3; i++) {
+            const reel = document.getElementById(`slotReel-${i}`);
+            if (reel) {
+              reel.classList.remove("win-highlight");
+              reel.classList.add("spinning");
+            }
+          }
+
+          setTimeout(() => {
+            const picks = [
+              game.symbols[Math.floor(Math.random() * game.symbols.length)],
+              game.symbols[Math.floor(Math.random() * game.symbols.length)],
+              game.symbols[Math.floor(Math.random() * game.symbols.length)]
+            ];
+
+            picks.forEach((sym, i) => {
+              const reel = document.getElementById(`slotReel-${i}`);
+              if (reel) {
+                reel.classList.remove("spinning");
+                reel.innerHTML = `
+                  <div class="slot-symbol-icon">${sym.svg}</div>
+                  <span class="slot-symbol-name">${sym.name}</span>
+                `;
+              }
+            });
+
+            let payoutCents = 0;
+            let outcomeType = "loss";
+            let outcomeMsg = "";
+
+            if (picks[0].id === picks[1].id && picks[1].id === picks[2].id) {
+              payoutCents = betCents * picks[0].mult3;
+              outcomeType = "win";
+              outcomeMsg = `Vitória! 3x ${picks[0].name} (${picks[0].mult3}x) — Retorno de ${formatCredits(payoutCents)}.`;
+              [0, 1, 2].forEach(i => document.getElementById(`slotReel-${i}`)?.classList.add("win-highlight"));
+            } else if (picks[0].id === picks[1].id || picks[1].id === picks[2].id || picks[0].id === picks[2].id) {
+              payoutCents = Math.round((betCents * 15) / 10);
+              outcomeType = "win";
+              outcomeMsg = `Combinação dupla (1,5x)! Retorno de ${formatCredits(payoutCents)}.`;
+              if (picks[0].id === picks[1].id) {
+                document.getElementById("slotReel-0")?.classList.add("win-highlight");
+                document.getElementById("slotReel-1")?.classList.add("win-highlight");
+              } else if (picks[1].id === picks[2].id) {
+                document.getElementById("slotReel-1")?.classList.add("win-highlight");
+                document.getElementById("slotReel-2")?.classList.add("win-highlight");
+              } else {
+                document.getElementById("slotReel-0")?.classList.add("win-highlight");
+                document.getElementById("slotReel-2")?.classList.add("win-highlight");
+              }
+            } else {
+              outcomeMsg = `Sem combinação (${picks.map(p => p.name).join(" • ")}). Retorno: 0,00 CR.`;
+            }
+
+            finalizeRound(game, betCents, payoutCents, outcomeType, outcomeMsg);
+          }, animDuration);
+
+        } else if (game.id === "roleta-verde") {
+          const wheel = document.getElementById("rouletteWheel");
+          if (wheel) wheel.classList.add("spinning");
+
+          setTimeout(() => {
+            const drawnNumber = Math.floor(Math.random() * 37);
+            let drawnColor = "preto";
+            let colorLabel = "Preto";
+            let colorClass = "color-black";
+
+            if (drawnNumber === 0) {
+              drawnColor = "zero";
+              colorLabel = "Verde";
+              colorClass = "color-green";
+            } else if (ROULETTE_REDS.has(drawnNumber)) {
+              drawnColor = "vermelho";
+              colorLabel = "Vermelho";
+              colorClass = "color-red";
+            }
+
+            if (wheel) {
+              wheel.classList.remove("spinning", "color-red", "color-black", "color-green");
+              wheel.classList.add(colorClass);
+              document.getElementById("rouletteNumber").textContent = String(drawnNumber);
+              document.getElementById("rouletteColorLbl").textContent = colorLabel;
+            }
+
+            let payoutCents = 0;
+            let outcomeType = "loss";
+            let outcomeMsg = "";
+
+            if (selectedRoulettePick === drawnColor) {
+              const mult = drawnColor === "zero" ? 14 : 2;
+              payoutCents = betCents * mult;
+              outcomeType = "win";
+              outcomeMsg = `Saiu ${drawnNumber} (${colorLabel})! Você acertou (${mult}x) e recebeu ${formatCredits(payoutCents)}.`;
+            } else {
+              outcomeMsg = `Saiu ${drawnNumber} (${colorLabel}). Seu palpite foi ${selectedRoulettePick.toUpperCase()}. Retorno: 0,00 CR.`;
+            }
+
+            finalizeRound(game, betCents, payoutCents, outcomeType, outcomeMsg);
+          }, animDuration);
+
+        } else if (game.id === "dados-ouro") {
+          setTimeout(() => {
+            const playerRoll = Math.floor(Math.random() * 6) + 1;
+            const houseRoll = Math.floor(Math.random() * 6) + 1;
+
+            document.getElementById("playerDieFace").innerHTML = renderDieSVG(playerRoll, "#eab308", "#090d0c");
+            document.getElementById("houseDieFace").innerHTML = renderDieSVG(houseRoll, "#065f46", "#fde047");
+
+            let payoutCents = 0;
+            let outcomeType = "loss";
+            let outcomeMsg = "";
+
+            if (playerRoll > houseRoll) {
+              payoutCents = betCents * 2;
+              outcomeType = "win";
+              outcomeMsg = `Vitória! Seu dado (${playerRoll}) venceu o da mesa (${houseRoll}). Retorno: ${formatCredits(payoutCents)}.`;
+            } else if (playerRoll === houseRoll) {
+              payoutCents = betCents;
+              outcomeType = "draw";
+              outcomeMsg = `Empate (${playerRoll} x ${houseRoll})! Aposta devolvida: ${formatCredits(payoutCents)}.`;
+            } else {
+              outcomeMsg = `Derrota! Seu dado (${playerRoll}) foi menor que o da mesa (${houseRoll}). Retorno: 0,00 CR.`;
+            }
+
+            finalizeRound(game, betCents, payoutCents, outcomeType, outcomeMsg);
+          }, animDuration);
+
+        } else if (game.id === "carta-alta") {
+          setTimeout(() => {
+            const playerCard = {
+              rank: CARD_RANKS[Math.floor(Math.random() * CARD_RANKS.length)],
+              suit: CARD_SUITS[Math.floor(Math.random() * CARD_SUITS.length)]
+            };
+            const houseCard = {
+              rank: CARD_RANKS[Math.floor(Math.random() * CARD_RANKS.length)],
+              suit: CARD_SUITS[Math.floor(Math.random() * CARD_SUITS.length)]
+            };
+
+            document.getElementById("playerCardSlot").innerHTML = renderPlayingCardHTML(playerCard);
+            document.getElementById("houseCardSlot").innerHTML = renderPlayingCardHTML(houseCard);
+
+            let payoutCents = 0;
+            let outcomeType = "loss";
+            let outcomeMsg = "";
+
+            if (playerCard.rank.val > houseCard.rank.val) {
+              payoutCents = betCents * 2;
+              outcomeType = "win";
+              outcomeMsg = `Vitória! ${playerCard.rank.label}${playerCard.suit.symbol} vence ${houseCard.rank.label}${houseCard.suit.symbol}. Retorno: ${formatCredits(payoutCents)}.`;
+            } else if (playerCard.rank.val === houseCard.rank.val) {
+              payoutCents = betCents;
+              outcomeType = "draw";
+              outcomeMsg = `Empate (${playerCard.rank.label} x ${houseCard.rank.label})! Aposta devolvida: ${formatCredits(payoutCents)}.`;
+            } else {
+              outcomeMsg = `Derrota! ${playerCard.rank.label}${playerCard.suit.symbol} perde para ${houseCard.rank.label}${houseCard.suit.symbol}. Retorno: 0,00 CR.`;
+            }
+
+            finalizeRound(game, betCents, payoutCents, outcomeType, outcomeMsg);
+          }, animDuration);
+        }
+      }
+
+      function finalizeRound(game, betCents, payoutCents, outcomeType, outcomeMsg) {
+        if (payoutCents > 0) {
+          appState.balanceCents += payoutCents;
+          const label = outcomeType === "draw"
+            ? `Devolução de empate em ${game.name}`
+            : `Retorno premiado em ${game.name}`;
+          addStatement("Retorno", label, payoutCents);
+        } else {
+          saveState();
+        }
+
+        updateAllDisplays();
+        setRoundBanner(outcomeType, `${outcomeMsg} Saldo atual: ${formatCredits(appState.balanceCents)}.`);
+
+        isRoundRunning = false;
+        const playBtn = document.getElementById("btnPlayRound");
+        if (playBtn) {
+          playBtn.disabled = false;
+          playBtn.textContent = "Apostar e Jogar";
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. CARTEIRA, EXTRATO, RECARGA COM CONFIRMAÇÃO E RESET DE DADOS
+         ---------------------------------------------------------------------- */
+      function renderStatementList() {
+        const container = document.getElementById("statementList");
+        const countBadge = document.getElementById("statementCount");
+        if (!container) return;
+        const list = appState.statements;
+
+        if (countBadge) {
+          countBadge.textContent = `${list.length} ${list.length === 1 ? "lançamento" : "lançamentos"}`;
+        }
+        container.innerHTML = "";
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="padding: 18px 12px;">
+              <div class="empty-state-title">Sem movimentações registradas</div>
+              <p class="empty-state-desc">Adicione créditos acima para iniciar suas jogadas.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.forEach(item => {
+          const isPositive = item.amountCents >= 0;
+          const typeClass = item.type === "Recarga"
+            ? "type-recarga"
+            : item.type === "Aposta"
+              ? "type-aposta"
+              : "type-retorno";
+
+          const row = document.createElement("div");
+          row.className = "statement-item";
+          row.innerHTML = `
+            <div class="stmt-info">
+              <div class="stmt-desc">${item.description}</div>
+              <div class="stmt-meta">
+                <span>${item.date}</span>
+                <span class="stmt-type-tag ${typeClass}">${item.type}</span>
+              </div>
+            </div>
+            <div class="stmt-amount ${isPositive ? "amt-pos" : "amt-neg"}">
+              ${isPositive ? "+" : ""}${formatCredits(item.amountCents)}
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      function copyTextFallback(text) {
+        try {
+          const tempInput = document.createElement("input");
+          tempInput.value = text;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "absolute";
+          tempInput.style.left = "-9999px";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      document.getElementById("btnCopyPixKey")?.addEventListener("click", () => {
+        const copyBtn = document.getElementById("btnCopyPixKey");
+        const feedback = document.getElementById("rechargeFeedback");
+        const copied = copyTextFallback(PIX_KEY_FORMATTED);
+
+        if (copied) {
+          if (copyBtn) copyBtn.textContent = "Copiada ✓";
+          if (feedback) {
+            feedback.textContent = `Chave Pix ${PIX_KEY_FORMATTED} copiada para a área de transferência.`;
+            feedback.className = "inline-feedback success";
+          }
+        } else if (feedback) {
+          feedback.textContent = `Chave Pix: ${PIX_KEY_FORMATTED}`;
+          feedback.className = "inline-feedback success";
+        }
+
+        setTimeout(() => {
+          if (copyBtn) copyBtn.textContent = "Copiar chave Pix";
+        }, 2000);
+      });
+
+      document.getElementById("btnCopyPixPayload")?.addEventListener("click", () => {
+        const btn = document.getElementById("btnCopyPixPayload");
+        const feedback = document.getElementById("rechargeFeedback");
+        const copied = copyTextFallback(currentPixPayload);
+
+        if (copied) {
+          if (btn) btn.textContent = "Código Pix Copiado ✓";
+          if (feedback) {
+            feedback.textContent = "Código Pix Copia e Cola copiado para colar no aplicativo do banco.";
+            feedback.className = "inline-feedback success";
+          }
+        }
+        setTimeout(() => {
+          if (btn) btn.textContent = "Copiar código Pix Copia e Cola";
+        }, 2000);
+      });
+
+      document.getElementById("rechargeForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById("rechargeFeedback");
+        if (feedback) feedback.className = "inline-feedback";
+
+        const raw = document.getElementById("rechargeAmountInput")?.value || "";
+        const cents = parseInputToCents(raw);
+
+        if (cents === null) {
+          if (feedback) {
+            feedback.textContent = "Informe um valor válido com até duas casas decimais (ex: 50,00).";
+            feedback.classList.add("error");
+          }
+          return;
+        }
+
+        if (cents < 100 || cents > 1000000) {
+          if (feedback) {
+            feedback.textContent = "O valor da recarga deve estar entre 1,00 CR e 10.000,00 CR.";
+            feedback.classList.add("error");
+          }
+          return;
+        }
+
+        pendingRechargeCents = cents;
+        const confirmBody = document.getElementById("confirmRechargeBody");
+        if (confirmBody) {
+          confirmBody.innerHTML = `
+            Chave Pix: <strong>${PIX_KEY_FORMATTED}</strong><br>
+            Deseja confirmar a recarga de <strong>${formatCredits(cents)}</strong> ao seu saldo?
+          `;
+        }
+        document.getElementById("confirmRechargeModal")?.classList.add("open");
+        document.getElementById("btnApproveRecharge")?.focus();
+      });
+
+      document.getElementById("btnCancelRecharge")?.addEventListener("click", () => {
+        pendingRechargeCents = 0;
+        document.getElementById("confirmRechargeModal")?.classList.remove("open");
+      });
+
+      document.getElementById("btnApproveRecharge")?.addEventListener("click", () => {
+        if (pendingRechargeCents > 0) {
+          const added = pendingRechargeCents;
+          appState.balanceCents += added;
+          addStatement("Recarga", `Recarga via Pix (${PIX_KEY_FORMATTED})`, added);
+          updateAllDisplays();
+
+          const feedback = document.getElementById("rechargeFeedback");
+          if (feedback) {
+            feedback.textContent = `Recarga de ${formatCredits(added)} confirmada e creditada com sucesso!`;
+            feedback.className = "inline-feedback success";
+          }
+          const amtInput = document.getElementById("rechargeAmountInput");
+          if (amtInput) amtInput.value = "";
+          renderPixQrCode();
+        }
+        pendingRechargeCents = 0;
+        document.getElementById("confirmRechargeModal")?.classList.remove("open");
+      });
+
+      document.querySelectorAll("[data-quick-amt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const amtInput = document.getElementById("rechargeAmountInput");
+          if (amtInput) amtInput.value = btn.dataset.quickAmt;
+          const feedback = document.getElementById("rechargeFeedback");
+          if (feedback) feedback.className = "inline-feedback";
+          renderPixQrCode();
+        });
+      });
+
+      document.getElementById("rechargeAmountInput")?.addEventListener("input", () => {
+        renderPixQrCode();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. EVENTOS DE NAVEGAÇÃO, BUSCA, PERFIL, SUPORTE E ATALHOS
+         ---------------------------------------------------------------------- */
+      document.getElementById("btnBrandHome")?.addEventListener("click", () => switchView("inicio"));
+      document.getElementById("btnHeaderAddCredits")?.addEventListener("click", () => {
+        if (currentView === "arena" && activeGameId) {
+          suspendedGameContext = {
+            gameId: activeGameId,
+            betText: document.getElementById("betAmountInput")?.value || "1,00",
+            roulettePick: selectedRoulettePick
+          };
+        }
+        switchView("carteira");
+      });
+
+      document.getElementById("btnOpenWalletFromProfile")?.addEventListener("click", () => {
+        switchView("carteira");
+      });
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.nav));
+      });
+
+      document.querySelectorAll("[data-category]").forEach(pill => {
+        pill.addEventListener("click", () => {
+          homeCategory = pill.dataset.category;
+          document.querySelectorAll("[data-category]").forEach(p => {
+            const active = p === pill;
+            p.classList.toggle("active", active);
+            p.setAttribute("aria-selected", String(active));
+          });
+          renderHomeCatalog();
+        });
+      });
+
+      const homeSearchInput = document.getElementById("homeSearchInput");
+      const homeSearchClear = document.getElementById("homeSearchClear");
+      homeSearchInput?.addEventListener("input", () => {
+        homeSearch = homeSearchInput.value;
+        homeSearchClear?.classList.toggle("visible", homeSearch.length > 0);
+        renderHomeCatalog();
+      });
+      homeSearchClear?.addEventListener("click", () => {
+        homeSearch = "";
+        if (homeSearchInput) {
+          homeSearchInput.value = "";
+          homeSearchInput.focus();
+        }
+        homeSearchClear.classList.remove("visible");
+        renderHomeCatalog();
+      });
+
+      document.querySelectorAll("[data-all-category]").forEach(pill => {
+        pill.addEventListener("click", () => {
+          allCategory = pill.dataset.allCategory;
+          document.querySelectorAll("[data-all-category]").forEach(p => {
+            const active = p === pill;
+            p.classList.toggle("active", active);
+            p.setAttribute("aria-selected", String(active));
+          });
+          renderAllCatalog();
+        });
+      });
+
+      const allSearchInput = document.getElementById("allSearchInput");
+      const allSearchClear = document.getElementById("allSearchClear");
+      allSearchInput?.addEventListener("input", () => {
+        allSearch = allSearchInput.value;
+        allSearchClear?.classList.toggle("visible", allSearch.length > 0);
+        renderAllCatalog();
+      });
+      allSearchClear?.addEventListener("click", () => {
+        allSearch = "";
+        if (allSearchInput) {
+          allSearchInput.value = "";
+          allSearchInput.focus();
+        }
+        allSearchClear.classList.remove("visible");
+        renderAllCatalog();
+      });
+
+      document.getElementById("btnExitArena")?.addEventListener("click", () => {
+        if (isRoundRunning) return;
+        switchView("inicio");
+      });
+
+      document.getElementById("btnToggleRules")?.addEventListener("click", (e) => {
+        const drawer = document.getElementById("arenaRulesDrawer");
+        const isOpen = drawer?.classList.toggle("open") || false;
+        e.currentTarget.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.getElementById("arenaFavBtn")?.addEventListener("click", () => {
+        if (activeGameId) toggleFavorite(activeGameId);
+      });
+
+      document.querySelectorAll("[data-bet-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (isRoundRunning) return;
+          const betInput = document.getElementById("betAmountInput");
+          if (betInput) betInput.value = btn.dataset.betPreset;
+          hideInsufficientAlert();
+        });
+      });
+
+      document.getElementById("btnPlayRound")?.addEventListener("click", playCurrentGameRound);
+
+      document.getElementById("btnGoRechargeFromGame")?.addEventListener("click", () => {
+        suspendedGameContext = {
+          gameId: activeGameId,
+          betText: document.getElementById("betAmountInput")?.value || "1,00",
+          roulettePick: selectedRoulettePick
+        };
+        switchView("carteira");
+        document.getElementById("rechargeAmountInput")?.focus();
+      });
+
+      document.getElementById("btnReturnToGame")?.addEventListener("click", () => {
+        if (!suspendedGameContext) return;
+        const ctx = { ...suspendedGameContext };
+        suspendedGameContext = null;
+        openGameArena(ctx.gameId, ctx);
+      });
+
+      document.querySelectorAll(".faq-question").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.parentElement;
+          const willOpen = !item.classList.contains("open");
+          item.classList.toggle("open", willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+        });
+      });
+
+      document.getElementById("profileNameForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("displayNameInput");
+        const feedback = document.getElementById("profileFeedback");
+        const val = input?.value.trim() || "";
+
+        if (!val) {
+          if (feedback) {
+            feedback.textContent = "Por favor, informe um nome de exibição válido.";
+            feedback.className = "inline-feedback error";
+          }
+          return;
+        }
+
+        appState.displayName = val;
+        saveState();
+        updateAllDisplays();
+
+        if (feedback) {
+          feedback.textContent = "Nome de exibição atualizado localmente!";
+          feedback.className = "inline-feedback success";
+        }
+      });
+
+      document.getElementById("btnOpenResetModal")?.addEventListener("click", () => {
+        document.getElementById("confirmResetModal")?.classList.add("open");
+        document.getElementById("btnApproveReset")?.focus();
+      });
+
+      document.getElementById("btnCancelReset")?.addEventListener("click", () => {
+        document.getElementById("confirmResetModal")?.classList.remove("open");
+      });
+
+      document.getElementById("btnApproveReset")?.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = structuredClone(defaultState);
+        suspendedGameContext = null;
+        activeGameId = null;
+        document.getElementById("confirmResetModal")?.classList.remove("open");
+        const rechargeFeedback = document.getElementById("rechargeFeedback");
+        const profileFeedback = document.getElementById("profileFeedback");
+        if (rechargeFeedback) rechargeFeedback.className = "inline-feedback";
+        if (profileFeedback) profileFeedback.className = "inline-feedback";
+        updateAllDisplays();
+        switchView("inicio");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("confirmRechargeModal")?.classList.remove("open");
+          document.getElementById("confirmResetModal")?.classList.remove("open");
+        }
+      });
+
+      updateAllDisplays();
+    })();
+  </script>
+</body>
+</html>
